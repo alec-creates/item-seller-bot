@@ -7,6 +7,9 @@ const rootDir = path.resolve(__dirname, "..");
 
 const agentPort = process.env.AGENT_PORT ?? "3000";
 const webPort = process.env.PORT ?? "8787";
+// Windows ships npx/npm as .cmd shims. CreateProcess cannot spawn them unless
+// Node goes through cmd.exe.
+const shell = process.platform === "win32";
 
 console.log("[item-seller] Starting agent backend + Hono Phone PWA...");
 
@@ -30,6 +33,7 @@ const agentProc = spawn(
     cwd: rootDir,
     stdio: "inherit",
     env: { ...process.env },
+    shell,
   }
 );
 
@@ -42,6 +46,7 @@ const webProc = spawn("npm", ["run", "start"], {
     PORT: webPort,
     HOST: process.env.HOST ?? "0.0.0.0",
   },
+  shell,
 });
 
 function shutdown(signal) {

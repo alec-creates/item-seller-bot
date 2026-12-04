@@ -1,0 +1,21 @@
+{
+  "name": "item-seller-bot",
+  "private": true,
+  "type": "module",
+  "description": "agent project: item-seller-bot",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "check:all": "tsc --noEmit && npm --prefix web run check",
+    "dev": "agent-sdk dev",
+    "web:build": "npm --prefix web run build",
+    "phone": "node web/start-all.mjs"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.7.7",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "6.0.3"
+  }
+}

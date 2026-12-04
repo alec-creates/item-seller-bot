@@ -1,0 +1,27 @@
+{
+  "name": "item-seller-phone-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:client": "vite --host 0.0.0.0 --port 5173",
+    "dev:server": "tsx watch server.ts",
+    "build": "tsc --noEmit && vite build",
+    "start": "tsx server.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "hono": "^4.7.10",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  }
+}
